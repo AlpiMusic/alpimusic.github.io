@@ -469,7 +469,7 @@ footer nav a:hover{color:var(--text)}
     </div>
     <div class="videos">
       <span class="video" role="button" tabindex="0" data-video="T_xFn0YWJ34" data-vtitle="Alpi - Gözlerin Bir Deniz (Live Performance)">
-        <img src="gozlerin-bir-deniz.jpg" alt="Gözlerin Bir Deniz" loading="lazy">
+        <img src="https://i.ytimg.com/vi/T_xFn0YWJ34/maxresdefault.jpg" alt="Gözlerin Bir Deniz klip görseli" loading="lazy">
         <span class="ov">
           <span class="big"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           <small lang="en">Live Performance · 3:32</small>
@@ -876,7 +876,7 @@ footer nav a:hover{color:var(--text)}
     var now=Date.now(),S=SOON[0];SOON.forEach(function(x){if(now>=new Date(x.from).getTime())S=x});
     var im=$('soonImg');if(im&&im.getAttribute('src')!==S.img){im.src=S.img;im.alt=S.t+' kapak'}
     $('soonTitle').textContent=S.t;$('soonDate').textContent=S.d+' tüm dijital platformlarda';$('soonOut').textContent=S.t+' şimdi yayında.';
-    var T=new Date(S.T).getTime();
+    var T=new Date(S.T).getTime();if(Date.now()>=T){var soonSec=document.getElementById('soonTitle').closest('section');if(soonSec){soonSec.hidden=true;return}}
     function pad(n){return ('0'+n).slice(-2)}
     function tick(){var d=T-Date.now();
       if(d<=0){$('count').hidden=true;$('soonOut').hidden=false;return}
