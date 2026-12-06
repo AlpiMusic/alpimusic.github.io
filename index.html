@@ -669,9 +669,8 @@ footer nav a:hover{color:var(--text)}
         <p class="label">İletişim</p>
         <h2 class="c-title">Bana yaz</h2>
         <p class="c-lead">Mesajın doğrudan bana ulaşır.</p>
-        <div class="cta">
-          <a class="btn" href="https://www.instagram.com/alpimusic/" target="_blank" rel="noopener">Instagram'dan yaz</a>
-        </div>
+        <p class="c-alt">Instagram</p>
+        <p class="c-val"><a href="https://www.instagram.com/alpimusic/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">@alpimusic</a></p>
       </div>
       <form class="c-form" id="cForm" novalidate>
         <div class="fld"><label for="fName">Ad soyad</label><input id="fName" name="name" type="text" autocomplete="name" placeholder="Adın ve soyadın" required></div>
@@ -865,7 +864,7 @@ footer nav a:hover{color:var(--text)}
         if(d&&d.success){cf.querySelectorAll('.fld,.f-err,.f-send').forEach(function(x){x.hidden=true});$('fOk').hidden=false}
         else throw new Error('x');
       }).catch(function(){
-        $('fErr').textContent='Mesaj gönderilemedi. Biraz sonra tekrar dene ya da Instagram’dan yaz.';
+        $('fErr').textContent='Mesaj gönderilemedi. Biraz sonra tekrar dene';
       }).then(function(){btn.removeAttribute('aria-busy');btn.textContent='Gönder'});
   });
   // Yakında geri sayım (Kırık Saat, 17 Kasım'dan itibaren Gözlerin Bir Deniz)
