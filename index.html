@@ -669,10 +669,7 @@ footer nav a:hover{color:var(--text)}
         <p class="label">İletişim</p>
         <h2 class="c-title">Bana yaz</h2>
         <p class="c-lead">Mesajın doğrudan bana ulaşır.</p>
-        <p class="c-alt">E-posta</p>
-        <p class="c-val" id="mail">alpimusiccc@gmail.com</p>
         <div class="cta">
-          <button class="btn" id="copyMail" type="button">E-postayı kopyala</button>
           <a class="btn" href="https://www.instagram.com/alpimusic/" target="_blank" rel="noopener">Instagram'dan yaz</a>
         </div>
       </div>
@@ -868,7 +865,7 @@ footer nav a:hover{color:var(--text)}
         if(d&&d.success){cf.querySelectorAll('.fld,.f-err,.f-send').forEach(function(x){x.hidden=true});$('fOk').hidden=false}
         else throw new Error('x');
       }).catch(function(){
-        $('fErr').textContent='Mesaj gönderilemedi. Biraz sonra tekrar dene ya da e-postayla yaz.';
+        $('fErr').textContent='Mesaj gönderilemedi. Biraz sonra tekrar dene ya da Instagram’dan yaz.';
       }).then(function(){btn.removeAttribute('aria-busy');btn.textContent='Gönder'});
   });
   // Yakında geri sayım (Kırık Saat, 17 Kasım'dan itibaren Gözlerin Bir Deniz)
@@ -892,7 +889,7 @@ footer nav a:hover{color:var(--text)}
   $('lbN').addEventListener('click',function(){gShow(gc+1)});
   lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')gShow(gc-1);if(e.key==='ArrowRight')gShow(gc+1)});
-  document.getElementById('copyMail').addEventListener('click',function(){
+  (document.getElementById('copyMail')||document.createElement('b')).addEventListener('click',function(){
     var btn=this,el=document.getElementById('mail'),txt=el.textContent;
     function done(){btn.textContent='Kopyalandı ✓';setTimeout(function(){btn.textContent='E-postayı kopyala'},1800)}
     function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Seçildi, kopyalayın'}
