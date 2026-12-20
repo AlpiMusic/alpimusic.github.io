@@ -814,7 +814,7 @@ footer nav a:hover{color:var(--text)}
   function load(i,autoplay){
     var t=list[i];if(!t)return;
     if(!AUDIO[t.id]){toast('“'+t.title+'” '+((RDATE[t.id]&&RTS[t.id]&&Date.now()<new Date(RTS[t.id]).getTime())?RDATE[t.id]+' yayında':'yakında sitede dinlenebilecek'));return}
-    cur=i;au.removeAttribute('src');$('plSp').src='https://open.spotify.com/embed/'+(AUDIO[t.id].indexOf('/')>0?'':'album/')+AUDIO[t.id]+'?theme=0';$('plArt').src=t.art;$('plArt').alt=t.title+' kapak';$('plTitle').textContent=t.title;
+    cur=i;au.removeAttribute('src');stopFeat();$('plSp').src='https://open.spotify.com/embed/'+(AUDIO[t.id].indexOf('/')>0?'':'album/')+AUDIO[t.id]+'?theme=0';$('plArt').src=t.art;$('plArt').alt=t.title+' kapak';$('plTitle').textContent=t.title;
     player.classList.add('open');document.body.classList.add('playing');
     if(autoplay){var p=au.play();if(p&&p.catch)p.catch(function(){mark()})}
     mark();
@@ -832,6 +832,9 @@ footer nav a:hover{color:var(--text)}
   $('plPrev').addEventListener('click',function(){if(au.currentTime>3){au.currentTime=0}else step(-1)});
   $('plNext').addEventListener('click',function(){step(1)});
   $('plClose').addEventListener('click',function(){au.pause();$('plSp').src='about:blank';player.classList.remove('open');document.body.classList.remove('playing');cur=-1;mark()});
+  // Aynı anda tek Spotify çalar
+  function stopFeat(){var f=document.querySelector('.sp-feat iframe');if(f&&f.src.indexOf('embed')>0){var s=f.src;f.src='about:blank';f.src=s}}
+  var lastAct=null;setInterval(function(){var a=document.activeElement;if(a===lastAct)return;lastAct=a;if(!a||a.tagName!=='IFRAME')return;if(a.closest&&a.closest('.sp-feat')){if(player.classList.contains('open'))$('plClose').click()}else if(a===$('plSp')){stopFeat()}},400);
   au.addEventListener('play',mark);au.addEventListener('pause',mark);
   au.addEventListener('loadedmetadata',function(){$('plDur').textContent=fmt(au.duration)});
   au.addEventListener('timeupdate',function(){$('plCur').textContent=fmt(au.currentTime);if(!seeking&&au.duration)$('plSeek').value=Math.round(au.currentTime/au.duration*1000)});
