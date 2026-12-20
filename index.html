@@ -845,7 +845,7 @@ footer nav a:hover{color:var(--text)}
   vm.addEventListener('click',function(e){if(e.target===vm)closeV()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vm.classList.contains('open'))closeV()});
   // İletişim formu
-  var W3_KEY='ba85dca6-7002-49f1-84f8-83758429bd89';
+  var JF_URL='https://api.jotform.com/form-backend/submit',JF_KEY='fb2_primary.eyJ2ZXJzaW9uIjoxLCJmb3JtX2lkIjoiMjYzNTMyMTEwMTE0MDM2IiwidXNlcm5hbWUiOiJndWVzdF9kODFmOTE4YWUzMjU0OWU2Iiwid2Vic2l0ZV9pZCI6ImFscGltdXNpYy1pbGV0aXNpbSIsImZpZWxkcyI6W3sibmFtZSI6Im5hbWUiLCJsYWJlbCI6IkFkIHNveWFkIiwicWlkIjoiMiIsInR5cGUiOiJ0ZXh0IiwicmVxdWlyZWQiOnRydWV9LHsibmFtZSI6ImVtYWlsIiwibGFiZWwiOiJFLXBvc3RhIiwicWlkIjoiMyIsInR5cGUiOiJlbWFpbCIsInJlcXVpcmVkIjp0cnVlfSx7Im5hbWUiOiJtZXNzYWdlIiwibGFiZWwiOiJNZXNhaiIsInFpZCI6IjQiLCJ0eXBlIjoidGV4dGFyZWEiLCJyZXF1aXJlZCI6dHJ1ZX1dfQ.21edfd3e645bc7847534ad6344ea776df0820bfc7c2b2433342fa503df230e25';
   var cf=$('cForm');
   function bad(id,on){$(id).parentNode.classList.toggle('bad',on)}
   cf.addEventListener('input',function(e){if(e.target.parentNode.classList)e.target.parentNode.classList.remove('bad');$('fErr').textContent=''});
@@ -863,12 +863,8 @@ footer nav a:hover{color:var(--text)}
     var last=0;try{last=+localStorage.getItem('alpiFormLast')||0}catch(_){}
     if(Date.now()-last<600000){$('fErr').textContent='Mesajın zaten gönderildi. Yeni bir mesaj için 10 dakika bekle.';return}
     var btn=$('fSend');btn.setAttribute('aria-busy','true');btn.textContent='Gönderiliyor…';$('fErr').textContent='';
-    var isMail=/\S+@\S+\.\S+/.test(c);
-    var body={access_key:W3_KEY,subject:'alpimusic.com.tr: '+n+' mesaj gönderdi',from_name:'Alpi Web Sitesi',name:n,'E-posta':c,message:m};
-    if(isMail)body.email=c;
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.json()}).then(function(d){
-        if(d&&d.success){try{localStorage.setItem('alpiFormLast',String(Date.now()))}catch(_){}cf.querySelectorAll('.fld,.f-err,.f-send').forEach(function(x){x.hidden=true});$('fOk').hidden=false}
+    fetch(JF_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({submission_key:JF_KEY,data:{name:n,email:c,message:m}})}).then(function(r){return r.json()}).then(function(d){
+        if(d&&d.responseCode===200&&d.content&&d.content.success){try{localStorage.setItem('alpiFormLast',String(Date.now()))}catch(_){}cf.querySelectorAll('.fld,.f-err,.f-send').forEach(function(x){x.hidden=true});$('fOk').hidden=false}
         else throw new Error('x');
       }).catch(function(){
         $('fErr').textContent='Mesaj gönderilemedi. Biraz sonra tekrar dene.';
