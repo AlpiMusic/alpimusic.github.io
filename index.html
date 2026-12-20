@@ -674,7 +674,7 @@ footer nav a:hover{color:var(--text)}
       </div>
       <form class="c-form" id="cForm" novalidate>
         <div class="fld"><label for="fName">Ad soyad</label><input id="fName" name="name" type="text" autocomplete="name" placeholder="Adın ve soyadın" required></div>
-        <div class="fld"><label for="fContact">E-posta veya telefon</label><input id="fContact" name="contact" type="text" autocomplete="email" placeholder="ornek@mail.com veya 05xx xxx xx xx" required></div>
+        <div class="fld"><label for="fContact">E-posta</label><input id="fContact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="ornek@mail.com" required></div>
         <div class="fld"><label for="fMsg">Mesaj</label><textarea id="fMsg" name="message" rows="5" placeholder="Mesajını yaz" required></textarea></div>
         <input type="checkbox" name="botcheck" id="fBot" tabindex="-1" autocomplete="off" style="display:none">
         <p class="f-err" id="fErr" role="alert"></p>
@@ -855,15 +855,15 @@ footer nav a:hover{color:var(--text)}
     bad('fName',!n);bad('fContact',!c);bad('fMsg',!m);
     if(!n||!c||!m){$('fErr').textContent='Lütfen tüm alanları doldur.';return}
     if($('fBot').checked)return;
-    var dg=c.replace(/\D/g,''),mailOk=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(c),telOk=/^(90)?0?5\d{9}$/.test(dg)&&!/^(\d)\1+$/.test(dg.slice(-7));
-    if(!mailOk&&!telOk){bad('fContact',true);$('fErr').textContent='Lütfen geçerli bir e-posta ya da telefon numarası yaz (örnek: 05xx xxx xx xx).';return}
+    var mailOk=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(c),tmp=/@(mailinator|yopmail|guerrillamail|10minutemail|temp-?mail|tempmail|trashmail|throwawaymail|sharklasers|getnada|dispostable|fakeinbox|maildrop|mohmal)\./i.test(c);
+    if(!mailOk||tmp){bad('fContact',true);$('fErr').textContent='Lütfen gerçek bir e-posta adresi yaz (örnek: isim@gmail.com).';return}
     if(n.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g,'').length<3){bad('fName',true);$('fErr').textContent='Lütfen adını doğru yaz.';return}
     if(m.length<10){bad('fMsg',true);$('fErr').textContent='Mesajın çok kısa, biraz daha yaz.';return}
     var last=0;try{last=+localStorage.getItem('alpiFormLast')||0}catch(_){}
     if(Date.now()-last<600000){$('fErr').textContent='Mesajın zaten gönderildi. Yeni bir mesaj için 10 dakika bekle.';return}
     var btn=$('fSend');btn.setAttribute('aria-busy','true');btn.textContent='Gönderiliyor…';$('fErr').textContent='';
     var isMail=/\S+@\S+\.\S+/.test(c);
-    var body={access_key:W3_KEY,subject:'alpimusic.com.tr: '+n+' mesaj gönderdi',from_name:'Alpi Web Sitesi',name:n,'İletişim':c,message:m};
+    var body={access_key:W3_KEY,subject:'alpimusic.com.tr: '+n+' mesaj gönderdi',from_name:'Alpi Web Sitesi',name:n,'E-posta':c,message:m};
     if(isMail)body.email=c;
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json()}).then(function(d){
