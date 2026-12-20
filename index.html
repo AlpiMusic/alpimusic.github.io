@@ -856,7 +856,8 @@ footer nav a:hover{color:var(--text)}
     if(!n||!c||!m){$('fErr').textContent='Lütfen tüm alanları doldur.';return}
     if($('fBot').checked)return;
     var mailOk=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(c),tmp=/@(mailinator|yopmail|guerrillamail|10minutemail|temp-?mail|tempmail|trashmail|throwawaymail|sharklasers|getnada|dispostable|fakeinbox|maildrop|mohmal)\./i.test(c);
-    if(!mailOk||tmp){bad('fContact',true);$('fErr').textContent='Lütfen gerçek bir e-posta adresi yaz (örnek: isim@gmail.com).';return}
+    var lp=c.split('@')[0]||'',dm=(c.split('@')[1]||'').toLowerCase(),weak=lp.length<3||/^[\d._-]+$/.test(lp)||/^(.)\1+$/.test(lp)||(/^(gmail|googlemail)\.com$/.test(dm)&&lp.replace(/\./g,'').length<6);
+    if(!mailOk||tmp||weak){bad('fContact',true);$('fErr').textContent='Lütfen gerçek bir e-posta adresi yaz (örnek: adsoyad@gmail.com).';return}
     if(n.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g,'').length<3){bad('fName',true);$('fErr').textContent='Lütfen adını doğru yaz.';return}
     if(m.length<10){bad('fMsg',true);$('fErr').textContent='Mesajın çok kısa, biraz daha yaz.';return}
     var last=0;try{last=+localStorage.getItem('alpiFormLast')||0}catch(_){}
