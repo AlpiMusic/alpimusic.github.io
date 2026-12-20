@@ -252,6 +252,9 @@ h2{font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(
 .player{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(12,16,28,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);
   padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-left:var(--gutter-l);padding-right:var(--gutter-r);transform:translateY(110%);transition:transform .35s ease}
 .player.open{transform:none}
+.player .in{grid-template-columns:minmax(0,1fr) auto!important}
+.player .pl-art,.player .pl-mid,.player .pl-ctl .pp{display:none!important}
+.player .pl-sp{display:block;width:100%;height:80px;border:0;border-radius:12px}
 .player .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
 .pl-art{width:56px;height:56px;border-radius:6px;object-fit:cover;display:block;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .pl-mid{min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -706,6 +709,7 @@ footer nav a:hover{color:var(--text)}
 
 <div class="player" id="player" aria-label="Müzik çalar">
   <div class="in">
+    <iframe class="pl-sp" id="plSp" title="Spotify çalar" src="about:blank" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
     <img class="pl-art" id="plArt" alt="">
     <div class="pl-mid">
       <div class="pl-title"><span id="plTitle">—</span><small>Alpi</small></div>
@@ -788,8 +792,8 @@ footer nav a:hover{color:var(--text)}
 
 
   // Alpi çalar
-  var AUDIO={'7B0dWp3uZmIn2XyPRm8fk6':'istanbul.mp3','2aryAaPfkLloJeIPcQH0p6':'mutlu-ol-sevgilim%20(3).mp3','0T1NfJY7qAgfUUIlm4FxrM':'tesadufumsun.mp3','51Blkz3BUe9o6tNRJhJekY':'hosgeldin.mp4','4CqcQk74KwJH9JRYr8svkE':'bana-biraz-sen-lazimsin.mp3','5TRKaTCYc5i4BOztt4TJVm':'tesadufumsun-oriental.mp3','5gFl4BnwKaiKcC3ER1cbaj':'kalbimin-ev-sahibisin.mp3','1eV9ywVCeoJ4hvxS4MgUP9':'yarim-hece.mp3','410nVXwRYaEM9f8U8auIVo':'dagildim-aslinda.mp3','2Ol399QBLlRr5BKFOXwajZ':'belki-yanariz.mp3','3AOkJkJBDmwdDrkBP3vfMj':'sevmeyi-sende-biraktim.mp3','0BsF0L9F7AVCO8IQJ1FrHo':'sevmeyi-sende-biraktim-live.mp3'};
-  var REL={'yemin-ederim':['yemin-ederim.mp3','2026-10-31T00:00:00+03:00'],'kirik-saat':['kirik-saat.mp3','2026-11-06T00:00:00+03:00'],'gozlerin-bir-deniz':['gozlerin-bir-deniz.mp3','2026-12-02T00:00:00+03:00']},RDATE={'kirik-saat':'6 Kasım\'da','gozlerin-bir-deniz':'2 Aralık\'ta','yemin-ederim':'31 Ekim\'de'};
+  var AUDIO={'7B0dWp3uZmIn2XyPRm8fk6':'7B0dWp3uZmIn2XyPRm8fk6','2aryAaPfkLloJeIPcQH0p6':'2aryAaPfkLloJeIPcQH0p6','0T1NfJY7qAgfUUIlm4FxrM':'0T1NfJY7qAgfUUIlm4FxrM','51Blkz3BUe9o6tNRJhJekY':'51Blkz3BUe9o6tNRJhJekY','4CqcQk74KwJH9JRYr8svkE':'4CqcQk74KwJH9JRYr8svkE','5TRKaTCYc5i4BOztt4TJVm':'5TRKaTCYc5i4BOztt4TJVm','5gFl4BnwKaiKcC3ER1cbaj':'5gFl4BnwKaiKcC3ER1cbaj','1eV9ywVCeoJ4hvxS4MgUP9':'1eV9ywVCeoJ4hvxS4MgUP9','410nVXwRYaEM9f8U8auIVo':'410nVXwRYaEM9f8U8auIVo','2Ol399QBLlRr5BKFOXwajZ':'2Ol399QBLlRr5BKFOXwajZ','3AOkJkJBDmwdDrkBP3vfMj':'3AOkJkJBDmwdDrkBP3vfMj','0BsF0L9F7AVCO8IQJ1FrHo':'0BsF0L9F7AVCO8IQJ1FrHo'};
+  var REL={'yemin-ederim':['28qa4Zbsej8AgjwaIfhWbS','2026-10-31T00:00:00+03:00'],'kirik-saat':['5DffAHPts1BNAdwLzts4mJ','2026-11-06T00:00:00+03:00'],'gozlerin-bir-deniz':['3YYfk9KJAOmkEfTVQSJ3g2','2026-12-02T00:00:00+03:00']},RDATE={'kirik-saat':'6 Kasım\'da','gozlerin-bir-deniz':'2 Aralık\'ta','yemin-ederim':'31 Ekim\'de'};
   Object.keys(REL).forEach(function(k){if(Date.now()>=new Date(REL[k][1]).getTime())AUDIO[k]=REL[k][0]});
   (function(){var N=[['2026-10-31T00:00:00+03:00','Yemin Ederim'],['2026-11-06T00:00:00+03:00','Kırık Saat'],['2026-12-02T00:00:00+03:00','Gözlerin Bir Deniz']],t=Date.now(),cur=null;N.forEach(function(x){if(t>=new Date(x[0]).getTime())cur=x[1]});var e=document.getElementById('nowTxt');if(e&&cur){e.innerHTML='Yeni şarkı <b>'+cur+'</b> yayında'}})();
   var RTS={'yemin-ederim':'2026-10-31T00:00:00+03:00','kirik-saat':'2026-11-06T00:00:00+03:00','gozlerin-bir-deniz':'2026-12-02T00:00:00+03:00'};
@@ -810,13 +814,13 @@ footer nav a:hover{color:var(--text)}
   function load(i,autoplay){
     var t=list[i];if(!t)return;
     if(!AUDIO[t.id]){toast('“'+t.title+'” '+((RDATE[t.id]&&RTS[t.id]&&Date.now()<new Date(RTS[t.id]).getTime())?RDATE[t.id]+' yayında':'yakında sitede dinlenebilecek'));return}
-    cur=i;au.src=AUDIO[t.id];$('plArt').src=t.art;$('plArt').alt=t.title+' kapak';$('plTitle').textContent=t.title;
+    cur=i;au.removeAttribute('src');$('plSp').src='https://open.spotify.com/embed/album/'+AUDIO[t.id]+'?theme=0';$('plArt').src=t.art;$('plArt').alt=t.title+' kapak';$('plTitle').textContent=t.title;
     player.classList.add('open');document.body.classList.add('playing');
     if(autoplay){var p=au.play();if(p&&p.catch)p.catch(function(){mark()})}
     mark();
   }
   function idx(id){for(var i=0;i<list.length;i++)if(list[i].id===id)return i;return -1}
-  function toggle(id){var i=idx(id);if(i===cur&&au.src){au.paused?au.play():au.pause();return}load(i,true)}
+  function toggle(id){var i=idx(id);if(i===cur&&player.classList.contains('open')){return}load(i,true)}
   function step(d){if(!list.length)return;var i=cur;for(var n=0;n<list.length;n++){i=(i+d+list.length)%list.length;if(AUDIO[list[i].id]){load(i,true);return}}}
   document.querySelectorAll('[data-album]').forEach(function(a){
     function go(e){e.preventDefault();toggle(a.dataset.album)}
@@ -827,7 +831,7 @@ footer nav a:hover{color:var(--text)}
   $('plPlay').addEventListener('click',function(){if(!au.src)return;au.paused?au.play():au.pause()});
   $('plPrev').addEventListener('click',function(){if(au.currentTime>3){au.currentTime=0}else step(-1)});
   $('plNext').addEventListener('click',function(){step(1)});
-  $('plClose').addEventListener('click',function(){au.pause();player.classList.remove('open');document.body.classList.remove('playing');cur=-1;mark()});
+  $('plClose').addEventListener('click',function(){au.pause();$('plSp').src='about:blank';player.classList.remove('open');document.body.classList.remove('playing');cur=-1;mark()});
   au.addEventListener('play',mark);au.addEventListener('pause',mark);
   au.addEventListener('loadedmetadata',function(){$('plDur').textContent=fmt(au.duration)});
   au.addEventListener('timeupdate',function(){$('plCur').textContent=fmt(au.currentTime);if(!seeking&&au.duration)$('plSeek').value=Math.round(au.currentTime/au.duration*1000)});
