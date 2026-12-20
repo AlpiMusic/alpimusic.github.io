@@ -254,7 +254,8 @@ h2{font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(
 .player.open{transform:none}
 .player .in{grid-template-columns:minmax(0,1fr) auto!important}
 .player .pl-art,.player .pl-mid,.player .pl-ctl .pp{display:none!important}
-.player .pl-sp{display:block;width:100%;height:80px;border:0;border-radius:12px}
+.player .pl-sp{display:block;width:100%;min-width:0;height:80px}
+.player .pl-sp iframe{display:block;width:100%!important;height:80px!important;border:0;border-radius:12px}
 .player .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
 .pl-art{width:56px;height:56px;border-radius:6px;object-fit:cover;display:block;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .pl-mid{min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -709,7 +710,7 @@ footer nav a:hover{color:var(--text)}
 
 <div class="player" id="player" aria-label="Müzik çalar">
   <div class="in">
-    <iframe class="pl-sp" id="plSp" title="Spotify çalar" src="about:blank" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <div class="pl-sp" id="plSp"><div id="plSpHost"></div></div>
     <img class="pl-art" id="plArt" alt="">
     <div class="pl-mid">
       <div class="pl-title"><span id="plTitle">—</span><small>Alpi</small></div>
@@ -809,18 +810,23 @@ footer nav a:hover{color:var(--text)}
   var $=function(id){return document.getElementById(id)};
   function fmt(t){if(!isFinite(t))return '0:00';t=Math.floor(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
   var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show')},2600)}
-  function mark(){cards.forEach(function(c,i){c.classList.toggle('on',i===cur);c.classList.toggle('isplaying',i===cur&&!au.paused)});
+  // Spotify çalar (iFrame API)
+  var spCtl=null,spPending=null,spPaused=true;
+  function spUri(x){return x.indexOf('track/')===0?'spotify:track:'+x.slice(6):'spotify:album:'+x}
+  window.onSpotifyIframeApiReady=function(API){API.createController(document.getElementById('plSpHost'),{width:'100%',height:80,theme:'dark'},function(c){spCtl=c;c.addListener('playback_update',function(e){if(e&&e.data){spPaused=!!e.data.isPaused;mark()}});if(spPending){c.loadUri(spPending);c.play();spPending=null}})};
+  (function(){var s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.head.appendChild(s)})();
+  function mark(){cards.forEach(function(c,i){c.classList.toggle('on',i===cur);c.classList.toggle('isplaying',i===cur&&!spPaused)});
     $('icPlay').style.display=au.paused?'':'none';$('icPause').style.display=au.paused?'none':''}
   function load(i,autoplay){
     var t=list[i];if(!t)return;
     if(!AUDIO[t.id]){toast('“'+t.title+'” '+((RDATE[t.id]&&RTS[t.id]&&Date.now()<new Date(RTS[t.id]).getTime())?RDATE[t.id]+' yayında':'yakında sitede dinlenebilecek'));return}
-    cur=i;au.removeAttribute('src');stopFeat();$('plSp').src='https://open.spotify.com/embed/'+(AUDIO[t.id].indexOf('/')>0?'':'album/')+AUDIO[t.id]+'?theme=0';$('plArt').src=t.art;$('plArt').alt=t.title+' kapak';$('plTitle').textContent=t.title;
+    cur=i;au.removeAttribute('src');stopFeat();spPaused=true;var u=spUri(AUDIO[t.id]);if(spCtl){spCtl.loadUri(u);spCtl.play()}else{spPending=u}$('plArt').src=t.art;$('plArt').alt=t.title+' kapak';$('plTitle').textContent=t.title;
     player.classList.add('open');document.body.classList.add('playing');
     if(autoplay){var p=au.play();if(p&&p.catch)p.catch(function(){mark()})}
     mark();
   }
   function idx(id){for(var i=0;i<list.length;i++)if(list[i].id===id)return i;return -1}
-  function toggle(id){var i=idx(id);if(i===cur&&player.classList.contains('open')){return}load(i,true)}
+  function toggle(id){var i=idx(id);if(i===cur&&player.classList.contains('open')){if(spCtl)spCtl.togglePlay();return}load(i,true)}
   function step(d){if(!list.length)return;var i=cur;for(var n=0;n<list.length;n++){i=(i+d+list.length)%list.length;if(AUDIO[list[i].id]){load(i,true);return}}}
   document.querySelectorAll('[data-album]').forEach(function(a){
     function go(e){e.preventDefault();toggle(a.dataset.album)}
@@ -831,10 +837,10 @@ footer nav a:hover{color:var(--text)}
   $('plPlay').addEventListener('click',function(){if(!au.src)return;au.paused?au.play():au.pause()});
   $('plPrev').addEventListener('click',function(){if(au.currentTime>3){au.currentTime=0}else step(-1)});
   $('plNext').addEventListener('click',function(){step(1)});
-  $('plClose').addEventListener('click',function(){au.pause();$('plSp').src='about:blank';player.classList.remove('open');document.body.classList.remove('playing');cur=-1;mark()});
+  $('plClose').addEventListener('click',function(){au.pause();if(spCtl)spCtl.pause();spPaused=true;player.classList.remove('open');document.body.classList.remove('playing');cur=-1;mark()});
   // Aynı anda tek Spotify çalar
   function stopFeat(){var f=document.querySelector('.sp-feat iframe');if(f&&f.src.indexOf('embed')>0){var s=f.src;f.src='about:blank';f.src=s}}
-  var lastAct=null;setInterval(function(){var a=document.activeElement;if(a===lastAct)return;lastAct=a;if(!a||a.tagName!=='IFRAME')return;if(a.closest&&a.closest('.sp-feat')){if(player.classList.contains('open'))$('plClose').click()}else if(a===$('plSp')){stopFeat()}},400);
+  var lastAct=null;setInterval(function(){var a=document.activeElement;if(a===lastAct)return;lastAct=a;if(!a||a.tagName!=='IFRAME')return;if(a.closest&&a.closest('.sp-feat')){if(player.classList.contains('open'))$('plClose').click()}else if(a.closest&&a.closest('#plSp')){stopFeat()}},400);
   au.addEventListener('play',mark);au.addEventListener('pause',mark);
   au.addEventListener('loadedmetadata',function(){$('plDur').textContent=fmt(au.duration)});
   au.addEventListener('timeupdate',function(){$('plCur').textContent=fmt(au.currentTime);if(!seeking&&au.duration)$('plSeek').value=Math.round(au.currentTime/au.duration*1000)});
