@@ -386,7 +386,7 @@ footer nav a:hover{color:var(--text)}
         <li><small>Söz-Müzik</small><strong>Selahattin Alpı</strong></li>
         <li><small>Çıkış</small><strong id="yeniDate">31 Ekim 2026</strong></li>
       </ul>
-      <div class="sp-feat"><iframe title="Gözlerin Bir Deniz – Spotify" src="https://open.spotify.com/embed/track/5jzYo7W2oFyH04I0TqLd5d?theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+      <div class="sp-feat"><div id="spFeatHost" data-uri="spotify:track:5jzYo7W2oFyH04I0TqLd5d"></div></div>
       <div class="cta">
         <span role="button" tabindex="0" class="btn primary" id="yeniPlay" data-album="yemin-ederim"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Dinle</span>
         <a class="plogo" href="https://open.spotify.com/album/28qa4Zbsej8AgjwaIfhWbS" target="_blank" rel="noopener" id="lnkSp" title="Spotify" aria-label="Spotify"><span style="background:#1DB954;-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/spotify.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/spotify.svg)"></span></a>
@@ -811,9 +811,9 @@ footer nav a:hover{color:var(--text)}
   function fmt(t){if(!isFinite(t))return '0:00';t=Math.floor(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
   var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show')},2600)}
   // Spotify çalar (iFrame API)
-  var spCtl=null,spPending=null,spPaused=true;
+  var spCtl=null,spPending=null,spPaused=true,featCtl=null;
   function spUri(x){return x.indexOf('track/')===0?'spotify:track:'+x.slice(6):'spotify:album:'+x}
-  window.onSpotifyIframeApiReady=function(API){API.createController(document.getElementById('plSpHost'),{width:'100%',height:80,theme:'dark'},function(c){spCtl=c;c.addListener('playback_update',function(e){if(e&&e.data){spPaused=!!e.data.isPaused;mark()}});if(spPending){c.loadUri(spPending);c.play();spPending=null}})};
+  window.onSpotifyIframeApiReady=function(API){var fh=document.getElementById('spFeatHost');if(fh)API.createController(fh,{uri:fh.getAttribute('data-uri'),width:'100%',height:152,theme:'dark'},function(c){featCtl=c;c.addListener('playback_update',function(e){if(e&&e.data&&!e.data.isPaused&&spCtl&&!spPaused)spCtl.pause()})});API.createController(document.getElementById('plSpHost'),{width:'100%',height:80,theme:'dark'},function(c){spCtl=c;c.addListener('playback_update',function(e){if(e&&e.data){spPaused=!!e.data.isPaused;if(!spPaused&&featCtl)featCtl.pause();mark()}});if(spPending){c.loadUri(spPending);c.play();spPending=null}})};
   (function(){var s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.head.appendChild(s)})();
   function mark(){cards.forEach(function(c,i){c.classList.toggle('on',i===cur);c.classList.toggle('isplaying',i===cur&&!spPaused)});
     $('icPlay').style.display=au.paused?'':'none';$('icPause').style.display=au.paused?'none':''}
@@ -839,8 +839,8 @@ footer nav a:hover{color:var(--text)}
   $('plNext').addEventListener('click',function(){step(1)});
   $('plClose').addEventListener('click',function(){au.pause();if(spCtl)spCtl.pause();spPaused=true;player.classList.remove('open');document.body.classList.remove('playing');cur=-1;mark()});
   // Aynı anda tek Spotify çalar
-  function stopFeat(){var f=document.querySelector('.sp-feat iframe');if(f&&f.src.indexOf('embed')>0){var s=f.src;f.src='about:blank';f.src=s}}
-  var lastAct=null;setInterval(function(){var a=document.activeElement;if(a===lastAct)return;lastAct=a;if(!a||a.tagName!=='IFRAME')return;if(a.closest&&a.closest('.sp-feat')){if(player.classList.contains('open'))$('plClose').click()}else if(a.closest&&a.closest('#plSp')){stopFeat()}},400);
+  function stopFeat(){if(featCtl)featCtl.pause()}
+  
   au.addEventListener('play',mark);au.addEventListener('pause',mark);
   au.addEventListener('loadedmetadata',function(){$('plDur').textContent=fmt(au.duration)});
   au.addEventListener('timeupdate',function(){$('plCur').textContent=fmt(au.currentTime);if(!seeking&&au.duration)$('plSeek').value=Math.round(au.currentTime/au.duration*1000)});
