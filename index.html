@@ -391,7 +391,7 @@ footer nav a:hover{color:var(--text)}
         <li><small>Söz-Müzik</small><strong>Selahattin Alpı</strong></li>
         <li><small>Çıkış</small><strong id="yeniDate">31 Ekim 2026</strong></li>
       </ul>
-      <div class="sp-feat"><div id="spFeatHost" data-uri="spotify:track:5jzYo7W2oFyH04I0TqLd5d"></div><a class="pl-full" id="featFull" href="https://open.spotify.com/track/5jzYo7W2oFyH04I0TqLd5d" target="_blank" rel="noopener" hidden>▶ Tamamını dinlemek için tıkla</a></div>
+      <div class="sp-feat"><div id="spFeatHost" data-uri="spotify:track:5jzYo7W2oFyH04I0TqLd5d"></div><a class="pl-full" id="featFull" href="spotify:track:5jzYo7W2oFyH04I0TqLd5d" data-web="https://open.spotify.com/track/5jzYo7W2oFyH04I0TqLd5d" hidden>▶ Tamamını dinlemek için tıkla</a></div>
       <div class="cta">
         <span role="button" tabindex="0" class="btn primary" id="yeniPlay" data-album="yemin-ederim"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Dinle</span>
         <a class="plogo" href="https://open.spotify.com/album/28qa4Zbsej8AgjwaIfhWbS" target="_blank" rel="noopener" id="lnkSp" title="Spotify" aria-label="Spotify"><span style="background:#1DB954;-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/spotify.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/spotify.svg)"></span></a>
@@ -714,7 +714,7 @@ footer nav a:hover{color:var(--text)}
 </footer>
 
 <div class="player" id="player" aria-label="Müzik çalar">
-  <a class="pl-full" id="plFull" href="https://open.spotify.com/artist/3noRQsxgmaxZWTkl7WEqN2" target="_blank" rel="noopener" hidden>▶ Tamamını dinlemek için tıkla</a>
+  <a class="pl-full" id="plFull" href="spotify:artist:3noRQsxgmaxZWTkl7WEqN2" data-web="https://open.spotify.com/artist/3noRQsxgmaxZWTkl7WEqN2" hidden>▶ Tamamını dinlemek için tıkla</a>
   <div class="in">
     <div class="pl-sp" id="plSp"><div id="plSpHost"></div></div>
     <img class="pl-art" id="plArt" alt="">
@@ -817,16 +817,18 @@ footer nav a:hover{color:var(--text)}
   function fmt(t){if(!isFinite(t))return '0:00';t=Math.floor(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
   var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show')},2600)}
   // Spotify çalar (iFrame API)
-  var spCtl=null,spPending=null,spPaused=true,featCtl=null,botAt=0,featAt=0;
+  var spCtl=null,spPending=null,spPaused=true,featCtl=null,botAt=0,featAt=0,MOB=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+  (function(){var ff=document.getElementById('featFull');if(ff&&MOB)ff.hidden=false})();
+  document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.pl-full');if(!a)return;var w=a.getAttribute('data-web');if(!w)return;var tm=setTimeout(function(){if(!document.hidden)location.href=w},1600);function h(){if(document.hidden){clearTimeout(tm);document.removeEventListener('visibilitychange',h)}}document.addEventListener('visibilitychange',h)});
   function spUri(x){return x.indexOf('track/')===0?'spotify:track:'+x.slice(6):'spotify:album:'+x}
-  window.onSpotifyIframeApiReady=function(API){var fh=document.getElementById('spFeatHost');if(fh)API.createController(fh,{uri:fh.getAttribute('data-uri'),width:'100%',height:152,theme:'dark'},function(c){featCtl=c;var fp=true;c.addListener('playback_update',function(e){if(!e||!e.data)return;var fd=e.data.duration,fpp=e.data.position;if(fd&&fd<=31000&&fpp>=fd-1500)document.getElementById('featFull').hidden=false;var was=fp;fp=!!e.data.isPaused;if(was&&!fp){featAt=Date.now();if(spCtl&&!spPaused&&Date.now()-botAt>2000){spPaused=true;spCtl.pause();mark()}}})});API.createController(document.getElementById('plSpHost'),{width:'100%',height:80,theme:'dark'},function(c){spCtl=c;c.addListener('playback_update',function(e){if(e&&e.data){var dd=e.data.duration,pp=e.data.position;if(dd&&dd<=31000&&pp>=dd-1500)$('plFull').hidden=false;var was=spPaused;spPaused=!!e.data.isPaused;if(was&&!spPaused){botAt=Date.now();if(featCtl&&Date.now()-featAt>2000)featCtl.pause()}mark()}});if(spPending){c.loadUri(spPending);c.play();spPending=null}})};
+  window.onSpotifyIframeApiReady=function(API){var fh=document.getElementById('spFeatHost');if(fh)API.createController(fh,{uri:fh.getAttribute('data-uri'),width:'100%',height:152,theme:'dark'},function(c){featCtl=c;var fp=true;c.addListener('playback_update',function(e){if(!e||!e.data)return;var fd=e.data.duration,fpp=e.data.position;if(fd)document.getElementById('featFull').hidden=fd>31000;var was=fp;fp=!!e.data.isPaused;if(was&&!fp){featAt=Date.now();if(spCtl&&!spPaused&&Date.now()-botAt>2000){spPaused=true;spCtl.pause();mark()}}})});API.createController(document.getElementById('plSpHost'),{width:'100%',height:80,theme:'dark'},function(c){spCtl=c;c.addListener('playback_update',function(e){if(e&&e.data){var dd=e.data.duration,pp=e.data.position;if(dd)$('plFull').hidden=dd>31000;var was=spPaused;spPaused=!!e.data.isPaused;if(was&&!spPaused){botAt=Date.now();if(featCtl&&Date.now()-featAt>2000)featCtl.pause()}mark()}});if(spPending){c.loadUri(spPending);c.play();spPending=null}})};
   (function(){var s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;document.head.appendChild(s)})();
   function mark(){cards.forEach(function(c,i){c.classList.toggle('on',i===cur);c.classList.toggle('isplaying',i===cur&&!spPaused)});
     $('icPlay').style.display=au.paused?'':'none';$('icPause').style.display=au.paused?'none':''}
   function load(i,autoplay){
     var t=list[i];if(!t)return;
     if(!AUDIO[t.id]){toast('“'+t.title+'” '+((RDATE[t.id]&&RTS[t.id]&&Date.now()<new Date(RTS[t.id]).getTime())?RDATE[t.id]+' yayında':'yakında sitede dinlenebilecek'));return}
-    cur=i;au.removeAttribute('src');stopFeat();spPaused=true;var u=spUri(AUDIO[t.id]);$('plFull').hidden=true;$('plFull').href='https://open.spotify.com/'+(AUDIO[t.id].indexOf('/')>0?AUDIO[t.id]:'album/'+AUDIO[t.id]);if(spCtl){spCtl.loadUri(u);spCtl.play()}else{spPending=u}$('plArt').src=t.art;$('plArt').alt=t.title+' kapak';$('plTitle').textContent=t.title;
+    cur=i;au.removeAttribute('src');stopFeat();spPaused=true;var u=spUri(AUDIO[t.id]);$('plFull').hidden=!MOB;$('plFull').href=u;$('plFull').setAttribute('data-web','https://open.spotify.com/'+(AUDIO[t.id].indexOf('/')>0?AUDIO[t.id]:'album/'+AUDIO[t.id]));if(spCtl){spCtl.loadUri(u);spCtl.play()}else{spPending=u}$('plArt').src=t.art;$('plArt').alt=t.title+' kapak';$('plTitle').textContent=t.title;
     player.classList.add('open');document.body.classList.add('playing');
     if(autoplay){var p=au.play();if(p&&p.catch)p.catch(function(){mark()})}
     mark();
