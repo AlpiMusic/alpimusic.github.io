@@ -224,6 +224,21 @@ h2{font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(
 .press li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;color:#cfc8ba}
 .press li i{font-style:normal;font-family:var(--display);font-weight:700;color:var(--amber);font-variant-numeric:tabular-nums;padding-top:1px}
 @media (max-width:820px){.press{grid-template-columns:minmax(0,1fr)}}
+.press+.press{margin-top:clamp(20px,3vw,32px)}
+.press.qa ul{margin-bottom:0}
+.press .qa-full{grid-column:1/-1}
+.press .qa-full>summary{list-style:none;cursor:pointer;width:max-content;max-width:100%}
+.press .qa-full>summary::-webkit-details-marker{display:none}
+.press .qa-full .c{display:none}
+.press .qa-full[open] .o{display:none}
+.press .qa-full[open] .c{display:inline}
+.qa-list{max-width:760px;margin-top:clamp(22px,3vw,34px)}
+.qa-item{padding:clamp(20px,2.6vw,28px) 0;border-top:1px solid var(--line)}
+.qa-item h3{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:baseline;margin:0 0 12px;font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.25;color:var(--text);text-wrap:balance}
+.qa-item h3 i{font-style:normal;font-size:.95rem;color:var(--amber);font-variant-numeric:tabular-nums}
+.qa-item p{margin:0 0 0 44px;color:#d6cfc1;font-size:1.02rem;line-height:1.75}
+.qa-item .lyr{margin:14px 0 0 44px;padding:4px 0 4px 16px;border-left:2px solid var(--amber);font-family:var(--display);font-style:italic;font-size:1.12rem;line-height:1.6;color:var(--amber-2)}
+@media (max-width:560px){.qa-item h3{grid-template-columns:28px minmax(0,1fr)}.qa-item p,.qa-item .lyr{margin-left:0}}
 .about .cred{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(236,166,76,.06);font-size:.95rem;color:#d6cfc1;max-width:none}
 .about .cred b{color:var(--text);font-weight:600}
 /* Yeni yıl mesajı */
@@ -669,6 +684,34 @@ footer nav a:hover{color:var(--text)}
       <div><p class="eyebrow">Röportajlar</p><h2>Hayallere Giden Yolculuk</h2></div>
       <p>Basında Alpi.</p>
     </div>
+    <article class="press qa" id="soru-cevap">
+      <div>
+        <p class="src"><span lang="en">alpimusic.com.tr</span><span>28 Aralık 2026</span></p>
+        <blockquote>“Onlar şarkılarımda kendilerini buldu, ben de onları buldum.”</blockquote>
+        <p class="by"><b>Soru – Cevap</b> · 7 soruda Alpi</p>
+      </div>
+      <div>
+        <p class="sum">Alpi; “Tesadüfümsün”ün hikâyesini, şarkılarındaki sesin neden yapay zekâ ile hazırlandığını, sözlerini nasıl yazdığını ve 2027 planlarını kendi sözleriyle anlatıyor.</p>
+        <ul>
+          <li><i>01</i><span>Şarkılardaki vokal yapay zekâ ile hazırlanıyor; sözler Selahattin Alpı'ya ait.</span></li>
+          <li><i>02</i><span>“Tesadüfümsün”, uzakta yaşayan çocuklarına duyduğu özlemle bir gece saat 02.30'da yazıldı.</span></li>
+          <li><i>03</i><span>Bunu hiç saklamıyor; platformlarda, kliplerde ve Reels'lerde yapay zekâ etiketini kullanıyor.</span></li>
+          <li><i>04</i><span>Kendi sesiyle kayıtlara 2027'de başlamayı, zamanla “Tesadüfümsün” dahil tüm şarkılarını kendi sesiyle seslendirmeyi planlıyor.</span></li>
+        </ul>
+      </div>
+      <details class="qa-full">
+        <summary class="btn primary"><span class="o">Röportajın tamamını oku ↓</span><span class="c">Röportajı kapat ↑</span></summary>
+        <div class="qa-list">
+          <div class="qa-item"><h3><i>01</i>Alpi kim?</h3><p>Ben Selahattin Alpı. Bartın'da doğdum, iki yaşındayken ailemle İstanbul'a taşındım ve hayatım burada geçti. Duygusal pop ile arabeski seviyorum. Aşkı, özlemi, umudu, hayatın içinden gelen duyguları sade bir dille anlatmaya çalışıyorum. Yazmaya yıllar önce, gece odamda tek başıma kaldığım zamanlarda duygularımı sayfalara dökerek başladım.</p></div>
+          <div class="qa-item"><h3><i>02</i>“Tesadüfümsün” nasıl doğdu?</h3><p>Yıllar önce eski eşimden ayrıldım. O evliliğimden Allah bana iki meyve verdi. Çocuklarım benden uzak bir şehirde yaşıyor. Ne kadar gidip görsem de bir baba için evlat özlemi hiçbir zaman dinmiyor. 8 Haziran gecesi saat 02.30'da, herkes uyurken oturdum. Çocuklarımın o nur yüzlerini, gülüşlerini, “baba, baba” deyişlerini düşünerek yazdım. Dedim ki:</p><p class="lyr">Bir gülüşün yeter bana, güneş doğar yanı başımda<br>Sen gelince değişiyor rengi bütün sokaklarında</p></div>
+          <div class="qa-item"><h3><i>03</i>Şarkılarındaki ses yapay zekâ ile hazırlanıyor. Neden bu yolu seçtin?</h3><p>Her zaman kendi sesimle okumak istedim. Ama Türkiye'de kendi sesinizi, kendi bestenizi duyurmak son dönemlerde gerçekten artık yeteneğe değil, maddi olanaklara bakıyor. Benim de maddi durumumun çok iyi olmadığı dönemlerde stüdyo imkânım yoktu, bu yüzden bu yolu tercih ettim. Her zaman şunu söylüyorum: Bu yol, gerçek bir müzisyenin önüne asla geçemez; onun sabahlara kadar stüdyoda geçirdiği anları heba edemez. Bence yapay zekâ artık sadece beste yeteneği olmayan ama elinde şarkı sözü olan insanlara, bu sözleri nasıl besteleyecekleri ve nasıl söyleyecekleri konusunda yardımcı olmalıdır.</p></div>
+          <div class="qa-item"><h3><i>04</i>Sözlerini nasıl yazıyorsun?</h3><p>Her andan etkileniyorum ve aklıma bir söz, bir cümle geliyor. Aslında her şarkım günlük yaşantımdan gelip sözlere, sayfalara dökülüyor. Ben gelişi güzel sözler yazmayı değil, kalbimden geçenleri, etkilendiğim duygularla yazmayı seviyorum.</p></div>
+          <div class="qa-item"><h3><i>05</i>Yorumlarda sık sık “Bu ses gerçek mi, yapay zekâ mı?” diye soruluyor. Bu sana ne hissettiriyor?</h3><p>Bu soru bazen beni güldürüyor, bazen de üzüyor. Ben bunu zaten asla saklamıyorum. Platformlarda da kliplerimde de, hatta bir Reels eklerken bile yapay zekâ etiketini kullanıyorum.</p></div>
+          <div class="qa-item"><h3><i>06</i>2027 için planların neler? Kendi sesinle şarkı söyleyecek misin?</h3><p>İşte can alıcı soru, biraz da beni heyecanlandıran bir soru. Sorduğunuz için teşekkür ederim. Evet, bu konuda kararım kesin. Zaman geçtikçe tüm şarkılarımı, tüm kataloğumu, hatta “Tesadüfümsün”ü bile kendi sesimle seslendirmeyi planlıyorum. Amacım, kataloğunun tamamı kendi sesiyle seslendirilmiş gerçek bir sanatçı olmak. Klipleri de düşünüyorum. Elimden geldiğince 2027 yılı içerisinde artık her şeyi doğal ve gerçek yapmak istiyorum. Bu arada ben Yay burcuyum; 2027'nin Yay burçları için hayallerine kavuşma yılı olduğu söyleniyor. Kim bilir, belki bu yıl Alpi'nin yılı olur :)</p></div>
+          <div class="qa-item"><h3><i>07</i>Seni dinleyen, şarkılarını paylaşan herkese ne söylemek istersin?</h3><p>Beni dinleyen tüm sevenlerime yürekten teşekkür ederim. Onlar şarkılarımda kendilerini buldu, ben de onları buldum. Rabbim bizleri gerçek, yapay zekâ olmayan konserlerde buluştursun. Bu dünyada her şeyin başı sağlık ve sevgidir. Ben onlara aşkı anlatmaya çalıştım. Eğer onlar da şarkılarımı dinlerken aşkı hissedip şarkılarımı sevdiklerine gönderdilerse ne mutlu bana, bu dünyada benden mutlusu yok. Bu, Rabbim tarafından bana verilmiş bir nimettir.</p></div>
+        </div>
+      </details>
+    </article>
     <article class="press">
       <div>
         <p class="src"><span>Haberler.com</span><span>23 Temmuz 2026</span></p>
